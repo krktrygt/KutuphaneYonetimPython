@@ -1,4 +1,4 @@
-"""Veri katmanı: CSV okuma, başlık doğrulama ve bozuk satırları temizleme."""
+"""CSV okuma ve bozuk satırları temizleme."""
 
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -18,12 +18,12 @@ MAKSIMUM_GUN: int = 365
 
 
 class VeriHatasi(Exception):
-    """Veri dosyası bulunamadığında veya başlık hatalı olduğunda fırlatılır."""
+    """Dosya yoksa veya başlık yanlışsa fırlatılır."""
 
 
 @dataclass
 class OkumaSonucu:
-    """CSV okuma işleminin temiz kayıtlarını ve atlanan satır bilgisini tutar."""
+    """Temiz kayıtları ve atlanan satır bilgisini tutar."""
 
     oduncler: list[Odunc]
     atlanan_sayisi: int
@@ -31,7 +31,7 @@ class OkumaSonucu:
 
 
 def _tarih_cozumle(metin: str) -> date | None:
-    """Desteklenen formatlardaki tarih metnini date nesnesine çevirir."""
+    """Tarih metnini date nesnesine çevirir, geçersizse None döner."""
     temiz = metin.strip()
     for format_str in TARIH_FORMATLARI:
         try:
@@ -42,7 +42,7 @@ def _tarih_cozumle(metin: str) -> date | None:
 
 
 def oduncleri_yukle(dosya_yolu: str | Path) -> OkumaSonucu:
-    """CSV dosyasından ödünç kayıtlarını okur, bozuk ve tekrarlı satırları atlar."""
+    """CSV'den ödünç kayıtlarını okur, bozuk ve tekrar eden satırları atlar."""
     yol = Path(dosya_yolu)
     if not yol.exists() or not yol.is_file():
         raise VeriHatasi(f"Veri dosyası bulunamadı: {yol}")

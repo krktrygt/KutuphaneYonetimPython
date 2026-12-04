@@ -1,4 +1,4 @@
-"""Komut satırı giriş noktası (`python -m kutuphane`)."""
+"""CLI giriş noktası (python -m kutuphane)."""
 
 from pathlib import Path
 import argparse
@@ -17,7 +17,7 @@ VARSAYILAN_VERI_YOLU: Path = Path("data/odunc_ham.csv")
 
 
 def arguman_ayristirici_olustur() -> argparse.ArgumentParser:
-    """CLI argümanlarını tanımlayan ArgumentParser nesnesini oluşturur."""
+    """Komut satırı argümanlarını tanımlar."""
     ayristirici = argparse.ArgumentParser(
         prog="python -m kutuphane",
         description="Kütüphane Yönetim Aracı: gecikme, ceza ve JSON raporlama.",
@@ -52,7 +52,7 @@ def arguman_ayristirici_olustur() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Uygulamayı CLI komutlarıyla veya etkileşimli menü modunda çalıştırır."""
+    """Argüman varsa komutu, yoksa menüyü çalıştırır."""
     ayristirici = arguman_ayristirici_olustur()
     argumanlar = ayristirici.parse_args(argv)
 

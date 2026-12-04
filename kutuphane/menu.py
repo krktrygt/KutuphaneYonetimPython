@@ -1,4 +1,4 @@
-"""Etkileşimli konsol menüsü (seç -> işlem -> tekrar döngüsü)."""
+"""Konsol menü döngüsü."""
 
 from kutuphane.model import Odunc
 from kutuphane.rapor import (
@@ -10,7 +10,7 @@ from kutuphane.rapor import (
 
 
 def _menu_yazdir(kayit_sayisi: int, atlanan_sayisi: int) -> None:
-    """Ana menü seçeneklerini ekrana yazdırır."""
+    """Menü seçeneklerini ekrana basar."""
     print("\n" + "=" * 45)
     print("  KÜTÜPHANE YÖNETİM ARACI")
     print(f"  (Geçerli: {kayit_sayisi} kayıt | Atlanan: {atlanan_sayisi} satır)")
@@ -24,7 +24,7 @@ def _menu_yazdir(kayit_sayisi: int, atlanan_sayisi: int) -> None:
 
 
 def menuyu_calistir(oduncler: list[Odunc], atlanan_sayisi: int = 0) -> None:
-    """Kullanıcı çıkış yapana kadar etkileşimli menü döngüsünü çalıştırır."""
+    """Kullanıcı çıkana kadar menüyü döndürür."""
     while True:
         _menu_yazdir(len(oduncler), atlanan_sayisi)
         try:

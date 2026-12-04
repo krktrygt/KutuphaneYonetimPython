@@ -1,4 +1,4 @@
-"""Raporlama katmanı: metin çıktısı ve JSON rapor üretimi."""
+"""Metin ve JSON rapor fonksiyonları."""
 
 from decimal import Decimal
 from pathlib import Path
@@ -18,7 +18,7 @@ from kutuphane.model import Kitap, Odunc
 def gecikenler_metin_raporu(
     oduncler: list[Odunc], atlanan_sayisi: int = 0
 ) -> str:
-    """Geciken ödünç kayıtlarını okunaklı metin raporu olarak biçimlendirir."""
+    """Geciken kayıtları metin olarak döndürür."""
     gecikenler = geciken_oduncler(oduncler)
     satirlar: list[str] = [
         "=== GECİKEN ÖDÜNÇ KAYITLARI ===",
@@ -48,7 +48,7 @@ def gecikenler_metin_raporu(
 def uye_ceza_metin_raporu(
     oduncler: list[Odunc], ogrenci_no: str, atlanan_sayisi: int = 0
 ) -> str:
-    """Belirli bir üyenin ödünç kayıtlarını ve toplam cezasını metin olarak döndürür."""
+    """Bir üyenin kayıtlarını ve toplam cezasını metin olarak döndürür."""
     hedef_no = ogrenci_no.strip()
     uye_kayitlari = [o for o in oduncler if o.uye.ogrenci_no == hedef_no]
     toplam = uye_toplam_ceza(oduncler, hedef_no)
@@ -78,7 +78,7 @@ def uye_ceza_metin_raporu(
 
 
 def kitap_arama_metin_raporu(oduncler: list[Odunc], sorgu: str) -> str:
-    """Kitap adına göre arama yapar ve eşleşen kayıtları metin olarak döndürür."""
+    """Kitap adına göre arar ve sonuçları metin olarak döndürür."""
     aranan = Kitap(ad=sorgu).normalize_ad().casefold()
     eslesenler = [
         odunc
@@ -107,7 +107,7 @@ def kitap_arama_metin_raporu(oduncler: list[Odunc], sorgu: str) -> str:
 def json_raporu_olustur(
     oduncler: list[Odunc], atlanan_sayisi: int = 0
 ) -> dict[str, Any]:
-    """Geciken kayıtları ve özet istatistikleri JSON uyumlu sözlük olarak üretir."""
+    """JSON'a yazılacak özet ve gecikenler sözlüğünü hazırlar."""
     gecikenler = geciken_oduncler(oduncler)
     toplam_ceza = Decimal("0.00")
     geciken_listesi: list[dict[str, Any]] = []
@@ -141,7 +141,7 @@ def json_raporu_olustur(
 def json_raporu_yaz(
     oduncler: list[Odunc], cikti_yolu: str | Path, atlanan_sayisi: int = 0
 ) -> Path:
-    """Üretilen JSON raporunu belirtilen dosya yoluna UTF-8 olarak kaydeder."""
+    """JSON raporunu dosyaya yazar."""
     hedef = Path(cikti_yolu)
     veri = json_raporu_olustur(oduncler, atlanan_sayisi)
     with hedef.open("w", encoding="utf-8") as dosya:
